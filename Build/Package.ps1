@@ -15,6 +15,9 @@ $file="$dst/$name.zip"
 $items=[ordered]@{
     'manifest.json'="$meta/manifest.json"
     'README.md'="$meta/README.md"
+    'BepInEx/plugins/NeuroWardrobe/Vedal987.mesh'="$root/Art/Plush/Vedal987.mesh"
+    'BepInEx/plugins/NeuroWardrobe/Terry.png'="$root/Art/Plush/Terry.png"
+    'BepInEx/plugins/NeuroWardrobe/Toy.png'="$root/Art/Plush/Toy.png"
     'BepInEx/plugins/NeuroWardrobe/NeuroWardrobe.dll'="$root/Source/NeuroWardrobe/bin/Release/netstandard2.1/NeuroWardrobe.dll"
 }
 $items+=$duoFiles

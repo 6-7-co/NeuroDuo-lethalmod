@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version>1.3.0</Version>
+    <Version>1.4.0</Version>
     <Authors>Koryaga x Mrogurchik515</Authors>
     <Company>$(Authors)</Company>
     <Description>NeuroDuo skirt fitting for Lethal Company v81</Description>
@@ -8,6 +8,8 @@
   <ItemGroup>
     <Reference Include="$(Managed)/UnityEngine.AssetBundleModule.dll" Private="false"/>
     <Reference Include="$(MODEL_API)" Private="false"/>
+    <Reference Include="$(Managed)/UnityEngine.PhysicsModule.dll" Private="false"/>
+    <Reference Include="$(MSBuildThisFileDirectory)../../.local/packs/lib/plugins/LethalLib/LethalLib.dll" Private="false"/>
     <Reference Include="$(Managed)/UnityEngine.ImageConversionModule.dll;$(Managed)/Unity.Collections.dll" Private="false"/>
     <InternalsVisibleTo Include="SuitChecks"/>
   </ItemGroup>

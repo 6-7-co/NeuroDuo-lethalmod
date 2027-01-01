@@ -1,10 +1,13 @@
 # Neuro Wardrobe · Koryaga x Mrogurchik515
 
 Два костюма на стойке в Lethal Company v81. У Neuro Fz3D бирюзовый бант, у Evil Neuro Fz3D красный. Юбка реагирует на положение бёдер, пояс и низ кардигана двигаются вместе с ней.
+
+В версии 1.4.0 в списки случайного лома добавлена мягкая черепаха Vedal987 длиной 30 см. Ищите её внутри комплексов на лунах. Можно сканировать, взять одной рукой и принести на корабль. Игрушка не гарантирована в каждом рейсе.
+
 ## Установка в Thunderstore Mod Manager
 
 1. После выхода из игры удалите из профиля предыдущую версию Crew Trio, прежний Chestnut Suit и отдельный Koryaga NeuroDuo, если они установлены. Сохраните зависимость Neuro_Player_Model.
-2. Установите BepInExPack 5.4.2305, x753 More Suits 1.5.4, BunyaPineTree ModelReplacementAPI 2.4.20 и plytha Neuro_Player_Model 0.1.2.
+2. Установите BepInExPack 5.4.2305, x753 More Suits 1.5.4, BunyaPineTree ModelReplacementAPI 2.4.20, plytha Neuro_Player_Model 0.1.2 и Evaisa LethalLib 1.2.0 со всеми зависимостями. Оставьте одну версию NeuroWardrobe.
 3. В Settings → Import local mod выберите ZIP без распаковки. При запросе автора укажите Koryaga x Mrogurchik515. Если поле не принимает пробелы, введите Koryaga_x_Mrogurchik515. Запустите игру с модами.
 4. На корабле используйте обычное взаимодействие с нужной формой на стойке. Чтобы снять её, выберите другую. Отдельной горячей клавиши нет.
 
