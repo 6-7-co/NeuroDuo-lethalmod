@@ -1,0 +1,14 @@
+.local/
+**/bin/
+**/obj/
+Release/
+*.dll
+*.zip
+*.exe
+*.blend[0-9]*
+.env*
+*.user
+.vs/
+__pycache__/
+*.log
+*.pdb
