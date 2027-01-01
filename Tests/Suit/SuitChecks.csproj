@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../../Source/Directory.Build.props"/>
+  <ItemGroup>
+    <Reference Include="$(Managed)/UnityEngine.PhysicsModule.dll" Private="false"/>
+    <Reference Include="$(Managed)/UnityEngine.AssetBundleModule.dll" Private="false"/>
+    <Reference Include="$(Core)/0Harmony.dll;$(Managed)/Unity.Collections.dll;$(Managed)/Unity.Networking.Transport.dll;$(Managed)/UnityEngine.ImageConversionModule.dll" Private="false"/>
+    <ProjectReference Include="../../Source/NeuroWardrobe/NeuroWardrobe.csproj"/>
+  </ItemGroup>
+</Project>
