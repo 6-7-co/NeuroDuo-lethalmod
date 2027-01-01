@@ -4,7 +4,8 @@ using UnityEngine.SceneManagement;
 
 namespace NeuroWardrobe;
 
-[BepInPlugin("dev.koryaga.neurowardrobe","Neuro Wardrobe by Koryaga x Mrogurchik515","1.3.0")]
+[BepInPlugin("dev.koryaga.neurowardrobe","Neuro Wardrobe by Koryaga x Mrogurchik515","1.4.0")]
+[BepInDependency("evaisa.lethallib","1.2.0")]
 [BepInDependency("x753.More_Suits","1.5.4")]
 [BepInDependency("meow.ModelReplacementAPI","2.4.20")]
 [BepInDependency("koryaga.NeuroDuo","1.2.0")]
@@ -13,7 +14,11 @@ public sealed class Plugin : BaseUnityPlugin
 {
     private HemDriver driver;
 
-    private void Awake() => SceneManager.sceneLoaded += Attach;
+    private void Awake()
+    {
+        SceneManager.sceneLoaded += Attach;
+        Plush.Register(System.IO.Path.GetDirectoryName(Info.Location));
+    }
 
     private void Attach(Scene scene, LoadSceneMode mode)
     {

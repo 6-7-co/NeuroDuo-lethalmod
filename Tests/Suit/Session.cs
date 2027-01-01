@@ -124,5 +124,57 @@ public sealed class SuitCheck:MonoBehaviour
         yield return new WaitForSecondsRealtime(2);
         if(hem.Count!=0)throw new InvalidOperationException("Hem still attached");
         Log("SUCCESS both suits restored");
+        var plush=round.allItemsList.itemsList.Find(i=>i && i.itemName==Plush.Title);
+        if(!plush || !plush.itemIcon || !plush.isScrap)throw new InvalidOperationException("Missing plush");
+        var levels=Array.FindAll(round.levels,l=>l && l.spawnEnemiesAndScrap);
+        int pools=Array.FindAll(levels,l=>l.spawnableScrap.Exists(s=>s.spawnableItem==plush && s.rarity>0)).Length;
+        Log($"Vedal pools {pools}/{levels.Length}");
+        if(pools==0 || pools!=levels.Length)throw new InvalidOperationException("Missing plush in scrap pools");
+        if(host)
+        {
+            var spawned=Instantiate(plush.spawnPrefab,me.transform.position+Vector3.up,Quaternion.identity);
+            spawned.SetActive(true);
+            spawned.GetComponent<NetworkObject>().Spawn();
+            Log("Plush spawned active="+spawned.activeInHierarchy+" flags="+spawned.hideFlags);
+        }
+        PhysicsProp toy=null;
+        var deadline=Time.realtimeSinceStartup+9;
+        while(!toy)
+        {
+            if(Time.realtimeSinceStartup>deadline)throw new InvalidOperationException("Cannot find spawned toy");
+            yield return null;
+            toy=Array.Find(FindObjectsOfType<PhysicsProp>(),p=>p.itemProperties==plush);
+        }
+        var scan=toy.GetComponentInChildren<ScanNodeProperties>();
+        if(!toy.IsSpawned || !toy.grabbable || !toy.mainObjectRenderer || !toy.mainObjectRenderer.sharedMaterial ||
+           !toy.GetComponent<MeshFilter>().sharedMesh || !scan || scan.headerText!=Plush.Title)
+            throw new InvalidOperationException("Incomplete spawned plush");
+        Log("PASS plush network id="+toy.NetworkObjectId);
+        if(host)
+        {
+            yield return new WaitForSecondsRealtime(2);
+            // Put the spawned prop in reach of the real grab ray for one frame.
+            var view=me.gameplayCamera.transform;
+            toy.transform.position=view.position+view.forward*.85f-toy.GetComponent<BoxCollider>().center;
+            Physics.SyncTransforms();
+            AccessTools.Method(me.GetType(),"BeginGrabObject").Invoke(me,null);
+        }
+        deadline=Time.realtimeSinceStartup+9;
+        while(!toy.isHeld || toy.playerHeldBy!=(host?me:peer))
+        {
+            if(Time.realtimeSinceStartup>deadline)throw new InvalidOperationException("Pickup failed");
+            yield return null;
+        }
+        Log("PASS plush held");
+        if(host)
+        {
+            yield return new WaitForSecondsRealtime(2);
+            me.DiscardHeldObject();
+        }
+        while(toy.isHeld)yield return null;
+        yield return new WaitForSecondsRealtime(1.5f);
+        if(!toy || !toy.IsSpawned || !toy.grabbable || !toy.GetComponent<BoxCollider>().enabled)
+            throw new InvalidOperationException("Plush unavailable after drop");
+        Log("SUCCESS plush dropped");
     }
 }

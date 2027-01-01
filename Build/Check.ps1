@@ -48,5 +48,6 @@ foreach($proc in @($server,$client)){
 foreach($role in 'host','client'){
     $result=Get-Content "$run/$role.log" | Where-Object {$_ -match 'NEURO_TEST|Exception|Error.*BepInEx'}
     $result | Select-Object -Last 13
-    if(!($result -match 'NEURO_TEST .* SUCCESS') -or ($result -match 'NEURO_TEST .* FAIL')){throw "Failed $role"}
+    if(!($result -match 'NEURO_TEST .* SUCCESS both suits') -or !($result -match 'NEURO_TEST .* SUCCESS plush dropped') -or
+        ($result -match 'NEURO_TEST .* FAIL|NotServerException|NullReferenceException|MissingReferenceException|Error.*BepInEx')){throw "Failed $role"}
 }

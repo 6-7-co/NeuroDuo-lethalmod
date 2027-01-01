@@ -17,4 +17,5 @@ foreach ($part in $expected.Keys) {
     $duoFiles[$part] = $source
 }
 $env:NEURO_GAME = $Game
+if (!(Test-Path "$cache/packs/lib/plugins/LethalLib/LethalLib.dll")) { $null = Get-NeuroPackage lib }
 if (!(Test-Path "$cache/packs/bep/BepInExPack/BepInEx/core/BepInEx.dll")) { $null = Get-NeuroPackage bep }

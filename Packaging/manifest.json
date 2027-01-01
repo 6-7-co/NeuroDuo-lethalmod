@@ -1,7 +1,7 @@
 {
   "name": "NeuroWardrobe",
-  "version_number": "1.3.0",
+  "version_number": "1.4.0",
   "website_url": "https://github.com/6-7-co/NeuroDuo-lethalmod",
-  "description": "Neuro Wardrobe by Koryaga x Mrogurchik515. Neuro and Evil Fz3D with coordinated skirt and cardigan motion. Private build.",
-  "dependencies": ["BepInEx-BepInExPack-5.4.2305", "x753-More_Suits-1.5.4", "BunyaPineTree-ModelReplacementAPI-2.4.20", "plytha-Neuro_Player_Model-0.1.2"]
+  "description": "Neuro Wardrobe by Koryaga x Mrogurchik515. Neuro and Evil Fz3D with fitted outfits and Vedal987 turtle scrap. Private build.",
+  "dependencies": ["BepInEx-BepInExPack-5.4.2305", "x753-More_Suits-1.5.4", "BunyaPineTree-ModelReplacementAPI-2.4.20", "plytha-Neuro_Player_Model-0.1.2", "Evaisa-LethalLib-1.2.0"]
 }
